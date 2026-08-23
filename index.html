@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NOVA FORGE AI 是面向工业设计的未来产品概念实验室，展示产品思维、AI 辅助创新与 Vibe Coding 能力。" />
+  <title>NOVA FORGE AI · 未来产品概念实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="nav-mark" href="#hero">
+      <span class="mark-box"></span>
+      NOVA FORGE AI
+    </a>
+    <nav class="nav-links">
+      <a href="#hero">实验室</a>
+      <a href="#intelligence">设计逻辑</a>
+      <a href="#generator">概念生成</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="orb orb-b" aria-hidden="true"></div>
+      <div class="orb orb-c" aria-hidden="true"></div>
+
+      <div class="hero-frame">
+        <div class="reg tl"></div>
+        <div class="reg tr"></div>
+        <div class="reg bl"></div>
+        <div class="reg br"></div>
+
+        <p class="kicker">
+          <span class="pulse-dot"></span>
+          工业设计 · 人工智能 · 概念实验室
+        </p>
+
+        <h1 class="display">
+          <span class="display-line metal">NOVA</span>
+          <span class="display-line italic">FORGE</span>
+        </h1>
+
+        <p class="lede-en">AI PRODUCT CONCEPT LABORATORY</p>
+        <p class="lede-zh">探索人工智能驱动的未来产品创新。</p>
+
+        <form class="forge-bar" id="hero-form" autocomplete="off">
+          <label class="sr-only" for="prompt">描述产品设计问题</label>
+          <div class="glass-field">
+            <input
+              id="prompt"
+              name="prompt"
+              type="text"
+              placeholder="描述你正在面对的产品设计问题……"
+              maxlength="120"
+            />
+          </div>
+          <button class="btn-generate" type="submit">
+            <span class="btn-glow"></span>
+            生成概念
+          </button>
+        </form>
+
+        <p class="hero-hint">输入一个真实生活问题，实验室会生成完整的产品概念草案。</p>
+      </div>
+
+      <a class="scroll-cue" href="#intelligence">
+        <span>向下探索</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <section id="intelligence" class="intel">
+      <header class="section-head">
+        <p class="section-en">DESIGN INTELLIGENCE</p>
+        <h2>设计智能</h2>
+        <p class="section-sub">从用户问题出发，通过人工智能探索产品创新的可能性。</p>
+      </header>
+
+      <div class="modules">
+        <article class="module" data-reveal>
+          <p class="mod-code">01</p>
+          <h3>用户洞察</h3>
+          <p>理解真实用户需求，发现生活中的问题与机会。</p>
+          <ul>
+            <li>行为摩擦</li>
+            <li>情境地图</li>
+            <li>未被说出的需求</li>
+          </ul>
+        </article>
+
+        <article class="module" data-reveal>
+          <p class="mod-code">02</p>
+          <h3>概念生成</h3>
+          <p>将模糊的想法转化为具体的产品概念。</p>
+          <ul>
+            <li>方向发散</li>
+            <li>命名与定位</li>
+            <li>快速筛选</li>
+          </ul>
+        </article>
+
+        <article class="module" data-reveal>
+          <p class="mod-code">03</p>
+          <h3>形态探索</h3>
+          <p>探索产品功能、形态、材料与未来使用场景。</p>
+          <ul>
+            <li>轮廓研究</li>
+            <li>材料逻辑</li>
+            <li>原型循环</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="generator" class="lab">
+      <header class="section-head">
+        <p class="section-en">CONCEPT GENERATOR</p>
+        <h2>产品概念生成实验室</h2>
+        <p class="section-sub">输入一个真实生活中的问题，让 AI 帮你探索产品解决方案。</p>
+      </header>
+
+      <form class="lab-form glass" id="lab-form" autocomplete="off">
+        <label class="sr-only" for="lab-prompt">产品设计问题</label>
+        <input
+          id="lab-prompt"
+          name="lab-prompt"
+          type="text"
+          placeholder="例如：老年人独居时的安全问题"
+          maxlength="120"
+        />
+        <button class="btn-generate" type="submit">
+          <span class="btn-glow"></span>
+          生成产品概念
+        </button>
+      </form>
+
+      <div class="lab-grid">
+        <aside class="lab-console glass">
+          <p class="console-label">当前问题</p>
+          <p id="signal-text" class="console-copy">等待输入。你可以描述一个生活中的摩擦或机会。</p>
+          <dl class="console-meta">
+            <div>
+              <dt>状态</dt>
+              <dd id="status">待命</dd>
+            </div>
+            <div>
+              <dt>轮次</dt>
+              <dd id="cycle">000</dd>
+            </div>
+            <div>
+              <dt>编号</dt>
+              <dd id="seed">—</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <article class="concept glass" id="concept-card" aria-live="polite">
+          <div class="concept-idle" id="concept-idle">
+            <p class="idle-mark">NF</p>
+            <p>生成后，这里会展开一张完整的产品概念卡片。</p>
+          </div>
+
+          <div class="concept-body hidden" id="concept-body">
+            <p class="concept-kicker">产品概念草案</p>
+            <h3 id="product-name">—</h3>
+            <div class="concept-rows">
+              <div>
+                <p class="row-label">用户痛点</p>
+                <p id="user-problem">—</p>
+              </div>
+              <div>
+                <p class="row-label">解决方案</p>
+                <p id="solution">—</p>
+              </div>
+              <div>
+                <p class="row-label">设计关键词</p>
+                <p id="keywords">—</p>
+              </div>
+              <div>
+                <p class="row-label">使用场景</p>
+                <p id="scene">—</p>
+              </div>
+            </div>
+            <p class="concept-foot" id="concept-foot"></p>
+          </div>
+
+          <div class="concept-scan hidden" id="concept-scan">
+            <div class="scan-bar"></div>
+            <p>正在锻造概念……</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>NOVA FORGE AI · 工业设计学生的未来产品概念实验室</p>
+    <p>产品设计 · AI 辅助创新 · Vibe Coding</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
